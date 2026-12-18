@@ -11,7 +11,7 @@ const app = new App({
 (async () => {
   app.event("member_joined_channel", async ({ event, say }) => {
     if (event.channel === process.env.CHANNEL_ID) {
-      await say(
+      const message = await say(
         `OMG no way! :hii: <@${event.user}>! this my super cool github tracking channel :github:`,
       );
 
@@ -35,6 +35,14 @@ const app = new App({
         ],
       });
     }
+
+    app.action("say_hii", async ({ body, ack, say }) => {
+      await ack();
+      await say({
+        text: `hiii <@${body.user.id}>! :hii:`,
+        thread_ts: message.ts,
+      });
+    });
   });
 
   await app.start(process.env.PORT || 3000);
