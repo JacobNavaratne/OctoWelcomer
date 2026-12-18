@@ -14,6 +14,26 @@ const app = new App({
       await say(
         `OMG no way! :hii: <@${event.user}>! this my super cool github tracking channel :github:`,
       );
+
+      await say({
+        blocks: [
+          {
+            type: "section",
+            text: {
+              type: "mrkdwn",
+              text: "click to say :hii:",
+            },
+            accessory: {
+              type: "button",
+              text: {
+                type: "plain_text",
+                text: "say :hii:",
+              },
+              action_id: "say_hii",
+            },
+          },
+        ],
+      });
     }
   });
 
