@@ -1,5 +1,3 @@
-Edit your README file and make sure you add what your project is, what exactly it does, a demo to your bot (which should be the link to your channel), and what you used to make it. 
-
 # OctoWelcomer
 
 A good old welcome to you - welcome to this README (get it lol)??
